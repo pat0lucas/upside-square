@@ -139,7 +139,7 @@ aside .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;c
 #tvTop>*{pointer-events:auto}
 #tvLeft{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #tvBrand{padding:9px 14px}#tvBrand b{font-family:Fraunces,Georgia,serif;font-size:15px;display:block}#tvBrand span{font-size:11.5px;color:var(--mu)}
-#tvStyles,#tvActions{display:flex;gap:2px;padding:4px}
+#tvActions{display:flex;gap:2px;padding:4px}
 #tvBottom{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);padding:9px 16px;display:flex;align-items:center;gap:12px;z-index:62;width:min(480px,calc(100% - 24px))}
 #tvBottom svg{width:18px;height:18px;color:var(--ac);flex:none}
 #tvTime{flex:1;accent-color:var(--ac)}#tvClock{font-variant-numeric:tabular-nums;font-size:13px;width:44px;text-align:right;font-weight:600}
@@ -201,8 +201,6 @@ aside .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;c
  #tvBrand{display:none}
  #tvTop{flex-direction:column-reverse;align-items:flex-end;top:10px;left:10px;right:10px;gap:8px}
  #tvLeft{align-items:flex-end}
- #tvStyles{max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
- #tvStyles .btn{padding:7px 9px;font-size:12px;flex:none}
  #welcome .cta .btn{padding:12px 16px;font-size:14px}
  #tvActions .btn{padding:8px 9px}
  #tvMini{width:120px;bottom:76px;right:10px;padding:6px}
@@ -276,7 +274,7 @@ aside .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;c
  <div id="tvIntro"><button class="btn glass back" id="tvBack">← Voltar à planta</button><div class="panel"><div class="eyebrow">Tour 3D · Upside Square</div><h1 id="tvIName"></h1><div class="sub" id="tvISub"></div><div class="cta"><button class="btn pri" id="tvGo">Começar</button><button class="btn line" id="tvGoTour">Ver tour guiado</button></div></div></div>
  <div id="tvUI" class="off">
   <div id="tvTop">
-   <div id="tvLeft"><div id="tvBrand" class="glass"><b id="tvName"></b><span id="tvSub"></span></div><div id="tvStyles" class="glass"></div></div>
+   <div id="tvLeft"><div id="tvBrand" class="glass"><b id="tvName"></b><span id="tvSub"></span></div></div>
    <div id="tvActions" class="glass">
     <button class="btn" id="tvTour"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="lbl">Iniciar tour</span></button>
     <button class="btn" id="tvView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="lbl">Vista de cima</span></button>
@@ -427,7 +425,7 @@ $('bStart').onclick=()=>{$('welcome').classList.add('out');setTimeout(()=>$('wel
 let tourMod=null;
 async function openTour(k,num){
  $('tv').classList.remove('hidden');$('tvLoading').classList.remove('hidden');
- try{tourMod=tourMod||await import('./tour.js?v=2');}catch(e){$('tvLoading').firstElementChild.textContent='Não foi possível carregar o 3D. Verifique a conexão e tente de novo.';setTimeout(()=>{$('tv').classList.add('hidden');$('tvLoading').classList.add('hidden');$('tvLoading').firstElementChild.textContent='Montando o apartamento…';},2600);return;}
+ try{tourMod=tourMod||await import('./tour.js?v=3');}catch(e){$('tvLoading').firstElementChild.textContent='Não foi possível carregar o 3D. Verifique a conexão e tente de novo.';setTimeout(()=>{$('tv').classList.add('hidden');$('tvLoading').classList.add('hidden');$('tvLoading').firstElementChild.textContent='Montando o apartamento…';},2600);return;}
  tourMod.open({type:k,floor:k==='lazer'?4:floor,label:k==='lazer'?'Lazer do Upside Square':`Apto ${num}`,sub:k==='lazer'?'4º pavimento':`${floor}º pavimento`,onContact:()=>{$('cWa').href=wa(num);openContact();},onClose:()=>{$('cWa').href=wa('');}});
  $('tvLoading').classList.add('hidden');
 }
