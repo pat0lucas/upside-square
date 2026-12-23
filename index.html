@@ -427,7 +427,7 @@ $('bStart').onclick=()=>{$('welcome').classList.add('out');setTimeout(()=>$('wel
 let tourMod=null;
 async function openTour(k,num){
  $('tv').classList.remove('hidden');$('tvLoading').classList.remove('hidden');
- try{tourMod=tourMod||await import('./tour.js');}catch(e){$('tvLoading').firstElementChild.textContent='Não foi possível carregar o 3D. Verifique a conexão e tente de novo.';setTimeout(()=>{$('tv').classList.add('hidden');$('tvLoading').classList.add('hidden');$('tvLoading').firstElementChild.textContent='Montando o apartamento…';},2600);return;}
+ try{tourMod=tourMod||await import('./tour.js?v=2');}catch(e){$('tvLoading').firstElementChild.textContent='Não foi possível carregar o 3D. Verifique a conexão e tente de novo.';setTimeout(()=>{$('tv').classList.add('hidden');$('tvLoading').classList.add('hidden');$('tvLoading').firstElementChild.textContent='Montando o apartamento…';},2600);return;}
  tourMod.open({type:k,floor:k==='lazer'?4:floor,label:k==='lazer'?'Lazer do Upside Square':`Apto ${num}`,sub:k==='lazer'?'4º pavimento':`${floor}º pavimento`,onContact:()=>{$('cWa').href=wa(num);openContact();},onClose:()=>{$('cWa').href=wa('');}});
  $('tvLoading').classList.add('hidden');
 }

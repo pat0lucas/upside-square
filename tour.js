@@ -37,7 +37,7 @@ export const TYPES={
    [0,0,4.24,0,E,[]],
    [0,0,0,6.72,E,[[1.05,1.6,'g'],[3.05,1.8,'w']]],
    [4.24,0,4.24,8.2,E,[]],
-   [0,6.72,4.24,6.72,E,[[2.72,0.82,'d',-1]]],
+   [0,6.72,4.24,6.72,E,[[2.72,0.82,'d',-2]]],
    [0,5.5,2.64,5.5,I,[]],
    [2.64,5.5,2.64,6.72,I,[[0.5,0.64,'d',-2]]],
    [1.6,6.72,1.6,8.2,E,[]],[1.6,8.2,4.24,8.2,E,[]]],
@@ -45,16 +45,16 @@ export const TYPES={
    F.counterH(.28,3.08,.075,1,[{t:'washer',x:.65},{t:'cook',x:1.93},{t:'sink',x:2.59}],[[.28,1.55],[2.3,3.08]]);
    F.fridge(3.38,.405,0);F.shaft(3.8,.075,4.165,.77);
    F.R(.8,.38,.5,.06,M.fabric2,.69,0,1.68);
-   F.sofa(1.21,2.36,Math.PI,1.98,.8);
-   F.sideTable(2.4,2.15);F.plant(2.4,2.15,.45,false,.5);
-   F.panel(.075,2.2,2.79,.08,1.15);
-   F.ovalTable(3.3,2.75,.5,.64,[[2.72,2.45,Math.PI/2],[2.72,3.05,Math.PI/2]]);
-   F.bench(3.97,2.7,-Math.PI/2,1.55,.42);F.pendant(3.3,2.75,1.7);
-   F.rug(2.65,2.2,1.9,2.3,M.rug2);F.rug(1.57,4.2,2.3,2.05,M.rug);
-   F.bed(1.57,4.27,Math.PI,1.58,1.95);F.nightstand(.47,4.97,Math.PI);F.nightstand(2.67,4.97,Math.PI);
-   F.painting(1.57,1.75,5.44,Math.PI,1.0,.5,1);
-   F.wardrobe(3.885,5.08,-Math.PI/2,3.0,.56);
-   F.plant(3.35,3.72,.75);F.floorLamp(.3,1.3,false);
+   F.sofa(1.1,2.36,Math.PI,1.98,.8);
+   F.sideTable(2.28,1.95);F.plant(2.28,1.95,.4,false,.5);
+   F.panel(.075,2.1,2.79,.08,1.15);
+   F.ovalTable(3.55,2.72,.44,.68,[[3.15,2.35,Math.PI/2],[3.15,3.12,Math.PI/2]]);
+   F.bench(3.97,2.64,-Math.PI/2,1.75,.42);F.pendant(3.55,2.72,1.7);
+   F.rug(2.65,2.2,1.9,2.3,M.rug2);F.rug(1.36,4.2,2.3,2.05,M.rug);
+   F.bed(1.36,4.27,Math.PI,1.58,1.95);F.nightstand(.3,4.97,Math.PI);F.nightstand(2.44,4.97,Math.PI);
+   F.painting(1.36,1.75,5.44,Math.PI,1.0,.5,1);
+   F.wardrobe(3.885,5.24,-Math.PI/2,2.72,.56);
+   F.R(.54,.76,.3,.02,M.wood,3.89,0,3.71,true);F.plant(3.85,3.71,.5,false,.76);if(typeKey!=='g39')F.floorLamp(.3,1.3,false);
    F.painting(4.16,1.7,2.7,-Math.PI/2,.8,.55,2);
    F.shower(.075,5.55,1.1,6.645,[1.1,5.56,1.1,6.25]);F.showerHead(.45,6.45);
    F.toilet(1.42,5.85,0);F.vanity(2.2,5.79,0,.75,false);
@@ -63,9 +63,9 @@ export const TYPES={
   stops:[
    {id:'hall',path:[[3.13,6.2]],look:[3.9,4.4],txt:'Entrada com armário de parede a parede: guarda tudo sem ocupar o quarto.'},
    {id:'banho',path:[[3.05,6.3],[2.25,6.25]],look:[1.3,5.55],txt:'Banho completo, com box separado e bancada.'},
-   {id:'quarto',path:[[3.05,6.33],[3.13,4.4]],look:[1.2,4.5],txt:'Cama de casal com mesas de cabeceira e janela para a fachada.'},
-   {id:'sala',key:'jantar',nome:'Jantar',path:[[2.45,3.55]],look:[3.7,2.5],txt:'Canto de jantar com banco estofado: aproveita cada centímetro.'},
-   {id:'sala',path:[[2.45,1.6]],look:[.3,2.4],txt:'Estar com sofá e janela ampla para a fachada.'},
+   {id:'quarto',path:[[3.05,6.33],[3.1,4.4]],look:[1.2,4.5],txt:'Cama de casal com mesas de cabeceira e janela para a fachada.'},
+   {id:'sala',key:'jantar',nome:'Jantar',path:[[2.6,3.5]],look:[3.7,2.5],txt:'Canto de jantar com banco estofado: aproveita cada centímetro.'},
+   {id:'sala',path:[[2.65,2.9],[2.7,2.1],[2.6,1.55]],look:[.3,2.4],txt:'Estar com sofá e janela ampla para a fachada.'},
    {id:'coz',path:[[2.4,1.3]],look:[1.9,0],txt:'Cozinha linear com cooktop, pia e espaço para lavadora.'}],
   labels:{coz:[2.1,.6,'Cozinha'],sala:[1.6,2.3,'Estar'],quarto:[1.6,4.4,'Quarto'],banho:[1.3,6.2,'Banho']}
  },
@@ -461,7 +461,7 @@ Object.assign(TYPES,{
   wallOps:{1:[[1.05,0.8,'o'],[1.85,0.8,'g'],[3.05,1.8,'g']]},
   addWalls:[[-1.48,0,0,0,E,[]],[-1.48,6.72,0,6.72,E,[]]],addRails:[[-1.48,0,-1.48,6.72]],
   extra:F=>terrFurn(F,[['bench',-1.15,3.3,Math.PI/2,2.2],['rt',-.55,3.3],['plant',-1.1,5.4,1.2,true],['ac',-.75,6.4],['sink',-1.3,-.2,.075,1]]),
-  stops:[...TYPES.s30.stops.slice(0,5),{id:'terr',path:[[1.2,1.6],[.6,1.45],[-.6,1.6]],look:[-.9,4.6],txt:'Terraço privativo ao longo do studio, com bancada e espaço para receber.'},TYPES.s30.stops[5]],
+  stops:[...TYPES.s30.stops.slice(0,5),{id:'terr',path:[[1.2,1.25],[-.3,1.3],[-.6,1.6]],look:[-.9,4.6],txt:'Terraço privativo ao longo do studio, com bancada e espaço para receber.'},{...TYPES.s30.stops[5],path:[[-.3,1.3],[2.4,1.3]]}],
   addLabels:{terr:[-.74,3.2,'Terraço']}}),
  gsuite:derive('suite',{nome:'Garden 1 Suíte',mirror:[-1,1],
   addRooms:{terr:{nome:'Terraço',r:[[5.11,0,6.57,6.87]],fl:'deckOut',terr:true,open:true}},
@@ -482,7 +482,7 @@ Object.assign(TYPES,{
   wallOps:{5:[[2.55,0.8,'o'],[3.35,1.65,'g']]},
   addWalls:[[7.5,1.73,8.98,1.73,E,[]],[7.5,5.32,8.98,5.32,E,[]]],addRails:[[8.98,1.73,8.98,5.32]],
   extra:F=>terrFurn(F,[['arm',8.55,2.6,-Math.PI/2],['arm',8.55,4.0,-Math.PI/2],['plant',8.55,4.9,1.1,true]]),
-  stops:[...TYPES.s33.stops,{id:'terr',path:[[6.6,2.9],[7.95,3.0]],look:[8.6,4.6],txt:'Terraço privativo ligado ao quarto.'}],addLabels:{terr:[8.24,3.6,'Terraço']}}),
+  stops:[...TYPES.s33.stops,{id:'terr',path:[[5.4,2.68],[6.8,2.68],[7.3,2.95],[7.85,2.98]],look:[8.6,4.6],txt:'Terraço privativo ligado ao quarto.'}],addLabels:{terr:[8.24,3.6,'Terraço']}}),
  /* ---------- 5º ao 14º: final 11 ---------- */
  s32:derive('s33',{nome:'Studio 32 m²',mirror:[1,-1]}),
 
